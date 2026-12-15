@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7411
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.electricalpracticeisco7411.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7411")
+  (:iri-base "https://itonami.cloud/ns/electrical-practice-isco-7411#")
+
+  (class :electrical-practice-isco-7411/InspectionPanel
+    (:extends [:kotoba/Resource])
+    (:implements [:electrical-practice-isco-7411/DomainGovernedArtifact])
+    (:primary-key :electrical-practice-isco-7411/entityId)
+    (:required [:electrical-practice-isco-7411/entityId :electrical-practice-isco-7411/panelLabel :electrical-practice-isco-7411/voltageRating :electrical-practice-isco-7411/circuitCount :electrical-practice-isco-7411/lastScanTimestamp :electrical-practice-isco-7411/isLockedOut])
+    (:invariant "No GovernorActionRequest with actionCategory 'high' or 'safety-critical' may have governorDecision 'approved' unless requiresHumanSignoff is")
+    (:meaning "Safety gate invariant"))
+
+  (class :electrical-practice-isco-7411/ContinuityTestResult
+    (:extends [:kotoba/Resource])
+    (:implements [:electrical-practice-isco-7411/DomainGovernedArtifact])
+    (:primary-key :electrical-practice-isco-7411/entityId)
+    (:required [:electrical-practice-isco-7411/entityId :electrical-practice-isco-7411/circuitId :electrical-practice-isco-7411/resistanceOhms :electrical-practice-isco-7411/passThresholdOhms :electrical-practice-isco-7411/testTimestamp :electrical-practice-isco-7411/isPass])
+    (:invariant "An InspectionPanel with lastScanTimestamp set must have at least one associated ContinuityTestResult and one ThermalImagingRecord.")
+    (:meaning "Data completeness invariant"))
+
+  (class :electrical-practice-isco-7411/ThermalImagingRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:electrical-practice-isco-7411/DomainGovernedArtifact])
+    (:primary-key :electrical-practice-isco-7411/entityId)
+    (:required [:electrical-practice-isco-7411/entityId :electrical-practice-isco-7411/peakTemperatureCelsius :electrical-practice-isco-7411/ambientTemperatureCelsius :electrical-practice-isco-7411/captureTimestamp :electrical-practice-isco-7411/anomalyDetected])
+    (:invariant "A PracticeRecord may only be created or modified by the practice owner; no external actor may mutate archived records.")
+    (:meaning "Ownership invariant"))
+
+  (class :electrical-practice-isco-7411/GovernorActionRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:electrical-practice-isco-7411/DomainGovernedArtifact])
+    (:primary-key :electrical-practice-isco-7411/entityId)
+    (:required [:electrical-practice-isco-7411/entityId :electrical-practice-isco-7411/actionCategory :electrical-practice-isco-7411/proposedBy :electrical-practice-isco-7411/requestTimestamp :electrical-practice-isco-7411/requiresHumanSignoff :electrical-practice-isco-7411/governorDecision])
+    (:invariant "When a ThermalImagingRecord has anomalyDetected true, a GovernorActionRequest must be created within 24 hours referencing the parent panel.")
+    (:meaning "Anomaly escalation invariant"))
+
+  (class :electrical-practice-isco-7411/PracticeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:electrical-practice-isco-7411/DomainGovernedArtifact])
+    (:primary-key :electrical-practice-isco-7411/entityId)
+    (:required [:electrical-practice-isco-7411/entityId :electrical-practice-isco-7411/recordType :electrical-practice-isco-7411/summaryText :electrical-practice-isco-7411/createdTimestamp :electrical-practice-isco-7411/isArchived])
+    (:invariant "No ElectricalGovernorPolicy with isEnforced false may have any GovernorActionRequest with governorDecision 'approved' under its gating scope")
+    (:meaning "Policy consistency invariant"))
+
+  (class :electrical-practice-isco-7411/ElectricalGovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:electrical-practice-isco-7411/DomainGovernedArtifact])
+    (:primary-key :electrical-practice-isco-7411/entityId)
+    (:required [:electrical-practice-isco-7411/entityId :electrical-practice-isco-7411/policyName :electrical-practice-isco-7411/appliesToCategory :electrical-practice-isco-7411/isEnforced :electrical-practice-isco-7411/effectiveTimestamp])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A policy rule within the Electrical Governor that defines gating conditions for action categories."))
+
+  (relation :electrical-practice-isco-7411/panelHasContinuityTests
+    (:from :electrical-practice-isco-7411/InspectionPanel)
+    (:to :electrical-practice-isco-7411/ContinuityTestResult)
+    (:foreign-key :electrical-practice-isco-7411/entityId))
+
+  (relation :electrical-practice-isco-7411/panelHasThermalRecords
+    (:from :electrical-practice-isco-7411/InspectionPanel)
+    (:to :electrical-practice-isco-7411/ThermalImagingRecord)
+    (:foreign-key :electrical-practice-isco-7411/entityId))
+
+  (relation :electrical-practice-isco-7411/governorPolicyGatesAction
+    (:from :electrical-practice-isco-7411/ElectricalGovernorPolicy)
+    (:to :electrical-practice-isco-7411/GovernorActionRequest)
+    (:foreign-key :electrical-practice-isco-7411/entityId))
+
+  (relation :electrical-practice-isco-7411/practiceRecordReferencesPanel
+    (:from :electrical-practice-isco-7411/PracticeRecord)
+    (:to :electrical-practice-isco-7411/InspectionPanel)
+    (:foreign-key :electrical-practice-isco-7411/entityId))
+
+  (relation :electrical-practice-isco-7411/actionRequestProducesRecord
+    (:from :electrical-practice-isco-7411/GovernorActionRequest)
+    (:to :electrical-practice-isco-7411/PracticeRecord)
+    (:foreign-key :electrical-practice-isco-7411/entityId))
+
+  (action :electrical-practice-isco-7411/approve-governor-action
+    (:target :electrical-practice-isco-7411/GovernorActionRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve a pending governor action request, setting the decision to approved. Required for safety-critical actions."))
+
+  (action :electrical-practice-isco-7411/deny-governor-action
+    (:target :electrical-practice-isco-7411/GovernorActionRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Deny a pending governor action request, setting the decision to denied and blocking execution."))
+
+  (action :electrical-practice-isco-7411/archive-practice-record
+    (:target :electrical-practice-isco-7411/PracticeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a practice record as archived, removing it from active inspection workflows."))
+
+  (action :electrical-practice-isco-7411/enforce-governor-policy
+    (:target :electrical-practice-isco-7411/ElectricalGovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Toggle enforcement of a governor policy rule to active or inactive."))
+
+  (action :electrical-practice-isco-7411/flag-panel-locked-out
+    (:target :electrical-practice-isco-7411/InspectionPanel)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Set the lockout status on an inspection panel to enforce safe work conditions before robot access."))
+
+)
