@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-741-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco7411",
+  "ontologySha256": "14b935ccaca0168b9f6d4631e23e35202b49f3f0d51543790f75bc874c5ede99",
+  "ontologyMetadataSha256": "1a7502d0fd04bcde06eb3027b473e1a86d16f6af014dd2eef6959568b1992dd3",
+  "sdkTreeSha256": "9cdd092103c480431d048db387ae885f4a3fffbd96bff2186677ec82f91c1579",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "b83317768d02e8f49d099e9ce579ef1c3d1b6f5615596c5ee67dfda16d8fe3e1"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "82348054fdb50396eb1f616c6e953a949afa7e84d9e37098a73b5977c2949883"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "46b3ba4b802bf3953541fbc786e625d904c1ccb6628714d13ed15424eb5495a4"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernorAction.ts",
+      "sha256": "b5908e4f125edd5487fd4819b9593434d54b81353744a042263d6faae93898e0"
+    },
+    {
+      "path": "sdk/ontology/actions/archivePracticeRecord.ts",
+      "sha256": "dbd4518d27717f0e22067ed2b76ed946b00eac4ae9d2ca3073d2a1b896fce548"
+    },
+    {
+      "path": "sdk/ontology/actions/denyGovernorAction.ts",
+      "sha256": "2726a6507ca922166583718beddd27e692f83a7971f5b230e50914418309f742"
+    },
+    {
+      "path": "sdk/ontology/actions/enforceGovernorPolicy.ts",
+      "sha256": "ea3d1df97640843c54da6a5ddfd5ab669be6dcd8d22a0d3cb8960543db43e717"
+    },
+    {
+      "path": "sdk/ontology/actions/flagPanelLockedOut.ts",
+      "sha256": "d1d203f8d817d042ccc1651699d6343900cb3d5763941549d740bc4772846104"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "f66175053d69c95d68d55b848ba44a7e902b8a2100026e79e4aba0b0b0ae7af5"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c8589ce542ea25d010a4b832346b219e189b408b0940765e35d9a02a4b67f315"
+    },
+    {
+      "path": "sdk/ontology/objects/ContinuityTestResult.ts",
+      "sha256": "46d3feaf50afb048a5427f8c706c73a2b8bcac996aaf51bc498a3963399b0da7"
+    },
+    {
+      "path": "sdk/ontology/objects/ElectricalGovernorPolicy.ts",
+      "sha256": "d66ad272de8bd883c277ff5a981dae97621054ef4428a9c80a6f27e876b2bf88"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorActionRequest.ts",
+      "sha256": "24f152fb7610827cf4f244d6e9aa6600a6ef48ce4800e2115d3f97083cc7e40c"
+    },
+    {
+      "path": "sdk/ontology/objects/InspectionPanel.ts",
+      "sha256": "b2ccb1edc72422d2d1d7ab5f585f1ab9e31f743123f4afa16882c344ca95abec"
+    },
+    {
+      "path": "sdk/ontology/objects/PracticeRecord.ts",
+      "sha256": "c092c4d44c07ea0778e75f23f9c4da5261b82c5267d9bc0dbb7e095a33a7b386"
+    },
+    {
+      "path": "sdk/ontology/objects/ThermalImagingRecord.ts",
+      "sha256": "e9ad1a37cdaec9cc58dd4af16356584ea685e6e01770c58a27e37e1870ed2af1"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
