@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { InspectionPanel } from './InspectionPanel.js';
+import type { Isco7411ConceptNode } from './Isco7411ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ContinuityTestResult {
+export namespace Isco7411CrosswalkEdge {
   export type PropertyKeys =
-    | 'circuitId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPass'
-    | 'passThresholdOhms'
-    | 'resistanceOhms'
-    | 'testTimestamp'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentPanel: $SingleLinkAccessor<InspectionPanel>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco7411ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CircuitId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly circuitId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,15 @@ export namespace ContinuityTestResult {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace ContinuityTestResult {
     /**
      *   property status: active
      *
-     *   display name: 'IsPass'
+     *   display name: 'MappingRelation'
      */
-    readonly isPass: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PassThresholdOhms'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly passThresholdOhms: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResistanceOhms'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly resistanceOhms: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestTimestamp'
+     *   display name: 'TargetConceptCode'
      */
-    readonly testTimestamp: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace ContinuityTestResult {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ContinuityTestResult, ContinuityTestResult.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7411CrosswalkEdge, Isco7411CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ContinuityTestResult.Props = keyof ContinuityTestResult.Props,
-  > = $Osdk.Instance<ContinuityTestResult, OPTIONS, K>;
+    K extends keyof Isco7411CrosswalkEdge.Props = keyof Isco7411CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco7411CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ContinuityTestResult.Props = keyof ContinuityTestResult.Props,
+    K extends keyof Isco7411CrosswalkEdge.Props = keyof Isco7411CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ContinuityTestResult extends $ObjectTypeDefinition {
+export interface Isco7411CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ContinuityTestResult';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco7411CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ContinuityTestResult.ObjectSet;
-    props: ContinuityTestResult.Props;
-    linksType: ContinuityTestResult.Links;
-    strictProps: ContinuityTestResult.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ContinuityTestResult';
-    description: 'A single continuity test measurement performed by the wiring-inspection robot on a panel circuit.';
-    displayName: 'Continuity Test Result';
+    objectSet: Isco7411CrosswalkEdge.ObjectSet;
+    props: Isco7411CrosswalkEdge.Props;
+    linksType: Isco7411CrosswalkEdge.Links;
+    strictProps: Isco7411CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco7411CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-7411 concepts to external registries.';
+    displayName: 'ISCO-7411 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface ContinuityTestResult extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentPanel: $ObjectMetadata.Link<InspectionPanel, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco7411ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CircuitId'
+       *   display name: 'CanonicalTargetId'
        */
-      circuitId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface ContinuityTestResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface ContinuityTestResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPass'
+       *   display name: 'MappingRelation'
        */
-      isPass: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PassThresholdOhms'
+       *   display name: 'OntologyVerificationState'
        */
-      passThresholdOhms: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResistanceOhms'
+       *   display name: 'RepositoryAnchorId'
        */
-      resistanceOhms: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestTimestamp'
+       *   display name: 'TargetConceptCode'
        */
-      testTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface ContinuityTestResult extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ContinuityTestResult';
+    rid: 'ri.Isco7411CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ContinuityTestResult = {
+export const Isco7411CrosswalkEdge = {
   type: 'object',
-  apiName: 'ContinuityTestResult',
+  apiName: 'Isco7411CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ContinuityTestResult',
+    rid: 'ri.Isco7411CrosswalkEdge',
   },
-} satisfies ContinuityTestResult & { internalDoNotUseMetadata: { rid: string } } as ContinuityTestResult;
+} satisfies Isco7411CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco7411CrosswalkEdge;

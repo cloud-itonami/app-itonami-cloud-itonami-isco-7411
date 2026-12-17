@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ContinuityTestResult } from './ContinuityTestResult.js';
-import type { ThermalImagingRecord } from './ThermalImagingRecord.js';
-import type { PracticeRecord } from './PracticeRecord.js';
+import type { Isco7411SchemeEntry } from './Isco7411SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace InspectionPanel {
+export namespace Isco7411Receipt {
   export type PropertyKeys =
-    | 'circuitCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isLockedOut'
-    | 'lastScanTimestamp'
-    | 'panelLabel'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'voltageRating';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly continuityTests: ContinuityTestResult.ObjectSet;
-    readonly sourceRecord: $SingleLinkAccessor<PracticeRecord>;
-    readonly thermalRecords: ThermalImagingRecord.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco7411SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CircuitCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly circuitCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,12 +58,6 @@ export namespace InspectionPanel {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -78,21 +70,39 @@ export namespace InspectionPanel {
     /**
      *   property status: active
      *
-     *   display name: 'IsLockedOut'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isLockedOut: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastScanTimestamp'
+     *   display name: 'ReceiptId'
      */
-    readonly lastScanTimestamp: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PanelLabel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly panelLabel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,41 +118,41 @@ export namespace InspectionPanel {
     /**
      *   property status: active
      *
-     *   display name: 'VoltageRating'
+     *   display name: 'VerifiedAt'
      */
-    readonly voltageRating: $PropType['integer'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<InspectionPanel, InspectionPanel.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7411Receipt, Isco7411Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InspectionPanel.Props = keyof InspectionPanel.Props,
-  > = $Osdk.Instance<InspectionPanel, OPTIONS, K>;
+    K extends keyof Isco7411Receipt.Props = keyof Isco7411Receipt.Props,
+  > = $Osdk.Instance<Isco7411Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InspectionPanel.Props = keyof InspectionPanel.Props,
+    K extends keyof Isco7411Receipt.Props = keyof Isco7411Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface InspectionPanel extends $ObjectTypeDefinition {
+export interface Isco7411Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'InspectionPanel';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco7411Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: InspectionPanel.ObjectSet;
-    props: InspectionPanel.Props;
-    linksType: InspectionPanel.Links;
-    strictProps: InspectionPanel.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'InspectionPanel';
-    description: 'An electrical distribution panel under inspection by the wiring-inspection robot.';
-    displayName: 'Inspection Panel';
+    objectSet: Isco7411Receipt.ObjectSet;
+    props: Isco7411Receipt.Props;
+    linksType: Isco7411Receipt.Links;
+    strictProps: Isco7411Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco7411Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-7411.';
+    displayName: 'ISCO-7411 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,26 +160,24 @@ export interface InspectionPanel extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      continuityTests: $ObjectMetadata.Link<ContinuityTestResult, true>;
-      sourceRecord: $ObjectMetadata.Link<PracticeRecord, false>;
-      thermalRecords: $ObjectMetadata.Link<ThermalImagingRecord, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco7411SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CircuitCount'
+       *   display name: 'CanonicalTargetId'
        */
-      circuitCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +193,6 @@ export interface InspectionPanel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,21 +205,39 @@ export interface InspectionPanel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsLockedOut'
+       *   display name: 'OntologyVerificationState'
        */
-      isLockedOut: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastScanTimestamp'
+       *   display name: 'ReceiptId'
        */
-      lastScanTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PanelLabel'
+       *   display name: 'RepositoryAnchorId'
        */
-      panelLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,25 +253,25 @@ export interface InspectionPanel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VoltageRating'
+       *   display name: 'VerifiedAt'
        */
-      voltageRating: $PropertyDef<'integer', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.InspectionPanel';
+    rid: 'ri.Isco7411Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const InspectionPanel = {
+export const Isco7411Receipt = {
   type: 'object',
-  apiName: 'InspectionPanel',
+  apiName: 'Isco7411Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.InspectionPanel',
+    rid: 'ri.Isco7411Receipt',
   },
-} satisfies InspectionPanel & { internalDoNotUseMetadata: { rid: string } } as InspectionPanel;
+} satisfies Isco7411Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco7411Receipt;
